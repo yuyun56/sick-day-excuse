@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // The entry: one line, under 200 characters — a sick-day excuse that is
 // half believable, fresh, and lands its twist on the final words.
@@ -25,7 +25,14 @@ function main(): void {
     mkdirSync(outDir, { recursive: true });
   }
   writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
+  const written = readFileSync(`${outDir}/entry.txt`, "utf8");
+  if (written !== LINE) {
+    throw new Error(
+      `Verification failed: ${outDir}/entry.txt does not match the entry line byte-for-byte.`,
+    );
+  }
   console.log(`wrote ${LINE.length} characters to ${outDir}/entry.txt`);
+  console.log("verified: written file matches the entry line exactly");
 }
 
 main();
